@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Safety Check-In",
+    "slug": "safety-checkin",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "platforms": ["ios", "android"],
+    "android": {
+      "package": "com.safetycheckin.app",
+      "permissions": ["VIBRATE", "WAKE_LOCK"]
+    },
+    "ios": {
+      "bundleIdentifier": "com.safetycheckin.app"
+    }
+  }
+}

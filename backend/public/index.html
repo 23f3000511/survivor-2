@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Safety Check-In Control Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Chivo:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="bg-layer"></div>
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">Emergency Ops Console</p>
+        <h1>Safety Check-In Frontend</h1>
+        <p class="lead">
+          Use this local dashboard to verify backend health, send a test email, and trigger emergency alerts.
+        </p>
+      </header>
+
+      <section class="panel panel-clock" id="clock-panel">
+        <div class="panel-head">
+          <h2>24-Hour Check-In Clock</h2>
+          <div class="clock-actions">
+            <button id="resetClockBtn" class="btn btn-primary" type="button">I'm Safe - Reset 24h</button>
+            <button id="startDemoBtn" class="btn btn-warning" type="button">Start 2-Min Demo</button>
+          </div>
+        </div>
+        <div id="clockDisplay" class="clock-display">24:00:00</div>
+        <p id="clockStatus" class="clock-status">Clock initializing...</p>
+        <pre id="clockOutput" class="output">When timer hits 00:00:00, alerts are automatically sent using Emergency Alert form values.</pre>
+      </section>
+
+      <section class="panel panel-health" id="health-panel">
+        <div class="panel-head">
+          <h2>Server Health</h2>
+          <button id="healthBtn" class="btn btn-primary" type="button">Check Health</button>
+        </div>
+        <pre id="healthOutput" class="output">Press "Check Health" to verify the backend.</pre>
+      </section>
+
+      <section class="panel panel-test">
+        <h2>Quick Test Email</h2>
+        <p class="panel-note">Use this first to verify credentials before sending real emergency alerts.</p>
+        <form id="testEmailForm" class="grid-form">
+          <label>
+            Method
+            <select name="method" id="testMethod">
+              <option value="gmail">gmail</option>
+              <option value="resend">resend</option>
+            </select>
+          </label>
+          <label>
+            User Name
+            <input name="name" type="text" placeholder="User name" required />
+          </label>
+          <label>
+            Recipient Email
+            <input name="email" type="email" placeholder="contact@example.com" required />
+          </label>
+          <label class="gmail-field">
+            Gmail Address
+            <input name="userEmail" type="email" placeholder="yourgmail@gmail.com" />
+          </label>
+          <label class="gmail-field">
+            Gmail App Password
+            <input name="userEmailPassword" type="password" placeholder="16 character app password" />
+          </label>
+          <p class="form-help form-full gmail-field">
+            Need a Gmail App Password?
+            <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener noreferrer">
+              Open Google App Passwords
+            </a>
+          </p>
+          <label class="resend-field hidden">
+            Resend API Key
+            <input name="resendApiKey" type="password" placeholder="re_xxx" />
+          </label>
+          <label class="resend-field hidden">
+            From Email
+            <input name="fromEmail" type="email" placeholder="alerts@yourdomain.com" />
+          </label>
+          <button class="btn btn-primary form-full" type="submit">Send Test Email</button>
+        </form>
+        <pre id="testOutput" class="output">No test email sent yet.</pre>
+      </section>
+
+      <section class="panel panel-alert">
+        <h2>Emergency Alert</h2>
+        <p class="panel-note">This sends a real emergency alert to all configured contacts.</p>
+        <form id="sendAlertForm" class="grid-form">
+          <label>
+            Method
+            <select name="method" id="alertMethod">
+              <option value="gmail">gmail</option>
+              <option value="resend">resend</option>
+            </select>
+          </label>
+          <label>
+            User Name
+            <input name="userName" type="text" placeholder="User name" required />
+          </label>
+           <label class="gmail-field-alert">
+            Gmail Address
+            <input name="userEmail" type="email" placeholder="yourgmail@gmail.com" />
+          </label>
+          <label class="gmail-field-alert">
+            Gmail App Password
+            <input name="userEmailPassword" type="password" placeholder="16 character app password" />
+          </label>
+          <p class="form-help form-full gmail-field-alert">
+            Need a Gmail App Password?
+            <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener noreferrer">
+              Open Google App Passwords
+            </a>
+          </p>
+          <p class="form-help form-full">
+            Do not add your own email as a contact. Contacts should be trusted people to notify.
+          </p>
+          <label>
+            Contact 1 Name
+            <input name="contact1Name" type="text" placeholder="John" required />
+          </label>
+          <label>
+            Contact 1 Email
+            <input name="contact1Email" type="email" placeholder="john@example.com" required />
+          </label>
+          <label>
+            Contact 2 Name
+            <input name="contact2Name" type="text" placeholder="Mary" />
+          </label>
+          <label>
+            Contact 2 Email
+            <input name="contact2Email" type="email" placeholder="mary@example.com" />
+          </label>
+         
+          <label class="resend-field-alert hidden">
+            Resend API Key
+            <input name="resendApiKey" type="password" placeholder="re_xxx" />
+          </label>
+          <label class="resend-field-alert hidden">
+            From Email
+            <input name="fromEmail" type="email" placeholder="alerts@yourdomain.com" />
+          </label>
+          <button class="btn btn-danger form-full" type="submit">Send Emergency Alert</button>
+        </form>
+        <pre id="alertOutput" class="output">No alert sent yet.</pre>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
